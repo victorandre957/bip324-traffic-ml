@@ -1,0 +1,7 @@
+{
+  "checkpoint_reload_predictions_checked": 256,
+  "reload_predictions_match": true,
+  "protected_previous_files": 508,
+  "changed_previous_files": [],
+  "original_weights_unchanged": true
+}

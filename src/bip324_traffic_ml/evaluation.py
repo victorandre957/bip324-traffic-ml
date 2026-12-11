@@ -33,32 +33,78 @@ def detection_metrics(truth, predicted) -> dict:
         "negative_samples": tn + fp,
         "false_positive_rate": fp / (fp + tn) if fp + tn else None,
         "false_negative_rate": fn / (fn + tp) if fn + tp else None,
+        "precision": tp / (tp + fp) if tp + fp else None,
+        "recall": tp / (tp + fn) if tp + fn else None,
+        "f1": 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else None,
         "accuracy": (tp + tn) / len(truth) if len(truth) else None,
     }
 
 
 def aggregate_flows(predictions: pd.DataFrame) -> pd.DataFrame:
     """Majority vote after mapping activities to v2/other; ties retain legacy v2 vote."""
-    rows = []
-    for (run_id, flow_id), group in predictions.groupby(["run_id", "flow_id"], sort=True):
-        positive = group["model_prediction"].ne("other")
-        row = {
-            "run_id": run_id,
-            "flow_id": flow_id,
-            "window_count": len(group),
-            "predicted_connection": "bitcoin_v2" if positive.mean() >= 0.5 else "other",
-            "predicted_bitcoin_window_fraction": float(positive.mean()),
-            "predicted_activity_counts": json.dumps(
-                group["model_prediction"].value_counts().to_dict(), sort_keys=True
-            ),
-        }
-        if "label_activity" in group:
-            actual = group["label_activity"].ne("other").unique()
-            if len(actual) != 1:
-                raise ValueError(f"inconsistent connection labels for {run_id}/{flow_id}")
-            row["actual_connection"] = "bitcoin_v2" if actual[0] else "other"
-        rows.append(row)
-    return pd.DataFrame(rows)
+    keys = ["run_id", "flow_id"]
+    values = predictions.assign(_positive=predictions.model_prediction.ne("other"))
+    grouped = values.groupby(keys, sort=True)
+    flows = grouped.agg(window_count=("_positive", "size"),
+                        predicted_bitcoin_window_fraction=("_positive", "mean"))
+    flows["predicted_connection"] = np.where(
+        flows.predicted_bitcoin_window_fraction.ge(0.5), "bitcoin_v2", "other")
+    counts = values.groupby(keys + ["model_prediction"], sort=True).size().reset_index(name="count")
+    activities = {}
+    for run, flow, activity, count in counts.itertuples(index=False, name=None):
+        activities.setdefault((run, flow), {})[activity] = int(count)
+    flows["predicted_activity_counts"] = [json.dumps(activities[key], sort_keys=True)
+                                         for key in flows.index]
+    if "label_activity" in predictions:
+        truth = predictions.assign(_actual=predictions.label_activity.ne("other")).groupby(keys)
+        if truth["_actual"].nunique().gt(1).any():
+            raise ValueError("inconsistent connection labels within a run/flow")
+        flows["actual_connection"] = np.where(truth["_actual"].first().reindex(flows.index),
+                                               "bitcoin_v2", "other")
+    columns = ["run_id", "flow_id", "window_count", "predicted_connection",
+               "predicted_bitcoin_window_fraction", "predicted_activity_counts"]
+    if "actual_connection" in flows:
+        columns.append("actual_connection")
+    return flows.reset_index()[columns]
+
+
+def evaluate_transport_windows(frame: pd.DataFrame, predicted, output_dir: Path, context: dict) -> dict:
+    """Score detection over all known transports, including mixed-activity windows.
+
+    Ambiguous activity is not unknown transport. This uses the same multiclass
+    predictions folded to v2/other; it does not introduce a second classifier.
+    """
+    predicted = np.asarray(predicted, dtype=str)
+    if len(predicted) != len(frame) or "label_transport" not in frame:
+        raise ValueError("full-window detection requires predictions and transport ground truth")
+    known = frame.label_transport.isin(["other", "bitcoin_v1", "bitcoin_v2"])
+    if not known.any():
+        raise ValueError("no known transport ground truth")
+    columns = [c for c in ("run_id", "flow_id", "bucket_index", "timestamp", "label_activity",
+                           "label_transport", "noise_family") if c in frame]
+    rows = frame[columns].copy()
+    rows["model_prediction"] = predicted
+    rows.to_csv(output_dir / "all_window_predictions.csv", index=False)
+    scored = rows.loc[known].assign(
+        label_activity=np.where(frame.loc[known, "label_transport"].eq("bitcoin_v2"),
+                                "bitcoin_v2_other", "other"))
+    flows = aggregate_flows(scored)
+    flows.to_csv(output_dir / "flow_predictions.csv", index=False)
+    metrics = {
+        **context,
+        "observation_windows": len(frame),
+        "scored_windows": int(known.sum()),
+        "unknown_transport_windows_excluded": int((~known).sum()),
+        "ambiguous_activity_windows_included": int((known & frame.label_activity.eq("ambiguous")).sum()),
+        "window_detection": detection_metrics(frame.loc[known, "label_transport"].eq("bitcoin_v2"),
+                                               predicted[known.to_numpy()] != "other"),
+        "flow_detection": {"flows": len(flows), **detection_metrics(
+            flows.actual_connection.eq("bitcoin_v2"), flows.predicted_connection.eq("bitcoin_v2"))},
+        "policy": "All supported payload windows with known transport, including ambiguous activity; "
+                  "same multiclass model, majority vote across all scored windows; ties vote v2.",
+    }
+    write_json(output_dir / "metrics.json", metrics)
+    return metrics
 
 
 def evaluate(
@@ -133,6 +179,10 @@ def evaluate(
         "macro_f1": float(
             f1_score(truth, predicted, labels=labels, average="macro", zero_division=0)
         ),
+        "macro_f1_present_classes": float(
+            f1_score(truth, predicted, labels=sorted(set(truth)), average="macro", zero_division=0)
+        ),
+        "absent_test_classes": sorted(set(labels) - set(truth)),
         "per_class": classification_report(
             truth, predicted, labels=labels, output_dict=True, zero_division=0
         ),

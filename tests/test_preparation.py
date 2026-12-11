@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+import pandas as pd
 
 from bip324_traffic_ml.preparation import prepare_lab, prepare_accepted, run_id_for_lab
 from helpers import tiny_pcap
@@ -47,6 +48,64 @@ def lab_fixture(root):
 
 
 class PreparationTest(unittest.TestCase):
+    def test_validation_provenance_is_preserved_outside_model_inputs(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lab_fixture(root / "run-one")
+            path = root / "run-one/metadata.json"
+            metadata = json.loads(path.read_text())
+            metadata.update(dataset_purpose="validation-only", p2p_port_mode="randomized")
+            path.write_text(json.dumps(metadata))
+            result = prepare_lab(root / "run-one", root / "data", root / "features")
+            self.assertEqual(result["source_seed"], "seed-1")
+            self.assertEqual(result["dataset_purpose"], "validation-only")
+            self.assertEqual(result["p2p_port_mode"], "randomized")
+
+    def test_precapture_v2_is_transport_evidence_without_inventing_handshake(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lab_fixture(root / "run-one")
+            (root / "run-one/connection-events.jsonl").write_text("")
+            (root / "run-one/tank-0001-debug.log").write_text(
+                "1970-01-01T00:16:00Z New manual peer connected: transport: v2, "
+                "version: 70017, peer=1, peeraddr=10.0.0.2:18444\n"
+                "[*] 1970-01-01T00:16:40.400Z [net] sending inv (37 bytes) peer=1\n"
+            )
+            summary = prepare_lab(root / "run-one", root / "data", root / "features")
+            self.assertEqual(summary["unverified_node_flows"], 0)
+            self.assertEqual(summary["activity_classes"]["inventory"], 1)
+            self.assertEqual(summary["labels"]["label_handshake"], 0)
+            self.assertEqual(summary["logged_transport_pairing_counts"]["matched"], 1)
+            samples = pd.read_csv(root / "data/event_samples.csv")
+            self.assertEqual(samples.loc[samples.observed_is_tcp.eq(1), "label_activity"].tolist(),
+                             ["bitcoin_v2_other", "inventory"])
+
+    def test_messages_without_observed_transport_do_not_verify_v2(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lab_fixture(root / "run-one")
+            (root / "run-one/connection-events.jsonl").write_text("")
+            (root / "run-one/tank-0001-debug.log").write_text(
+                "1970-01-01T00:16:40.000Z [net] Added connection to 10.0.0.2:18444 peer=1\n"
+                "1970-01-01T00:16:40.400Z [net] sending inv (37 bytes) peer=1\n"
+            )
+            summary = prepare_lab(root / "run-one", root / "data", root / "features")
+            self.assertEqual(summary["unverified_node_flows"], 1)
+            self.assertEqual(summary["activity_classes"], {"ambiguous": 2, "other": 1})
+
+    def test_logged_transport_requires_the_exact_remote_port(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lab_fixture(root / "run-one")
+            (root / "run-one/connection-events.jsonl").write_text("")
+            (root / "run-one/tank-0001-debug.log").write_text(
+                "1970-01-01T00:16:00Z New manual peer connected: transport: v2, "
+                "version: 70017, peer=1, peeraddr=10.0.0.2:19999\n"
+                "1970-01-01T00:16:40.400Z [net] sending inv (37 bytes) peer=1\n"
+            )
+            summary = prepare_lab(root / "run-one", root / "data", root / "features")
+            self.assertEqual(summary["unverified_node_flows"], 1)
+
     def test_extract_label_then_skip_even_without_sources(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

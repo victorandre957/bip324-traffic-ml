@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,11 +11,29 @@ from bip324_traffic_ml.features import FEATURE_COLUMNS, feature_frame
 from bip324_traffic_ml.inference import predict
 from bip324_traffic_ml.training.data import load_datasets, split_runs
 from bip324_traffic_ml.training.xgboost import XGBoostConfig, train_xgboost
-from bip324_traffic_ml.evaluation import detection_metrics, aggregate_flows
+from bip324_traffic_ml.evaluation import detection_metrics, aggregate_flows, evaluate, evaluate_transport_windows
 from helpers import activity_dataset
 
 
 class TrainingTest(unittest.TestCase):
+    def test_validation_only_and_randomized_ports_are_never_fit_accidentally(self):
+        for restricted in ({"dataset_purpose": "validation-only", "p2p_port_mode": "fixed"},
+                           {"dataset_purpose": "training", "p2p_port_mode": "randomized"}):
+            with self.subTest(restricted=restricted), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                for i in range(3):
+                    directory = root / str(i)
+                    directory.mkdir()
+                    activity_dataset(directory / "event_samples.csv", f"run-{i}")
+                    info = restricted if i == 2 else {"dataset_purpose": "training"}
+                    (directory / "preparation_summary.json").write_text(json.dumps(info))
+                frame = load_datasets([root])
+                self.assertEqual(frame.attrs["evaluation_only_runs"], ["run-2"])
+                with self.assertRaisesRegex(ValueError, "cannot enter training"):
+                    split_runs(frame, ["run-1"])
+                split = split_runs(frame, ["run-2"])
+                self.assertEqual(split.training_runs, ["run-0", "run-1"])
+
     def test_feature_allowlist_rejects_new_numeric_label_leakage(self):
         frame = pd.DataFrame([{c: 1 for c in FEATURE_COLUMNS}])
         for column in (
@@ -84,6 +103,9 @@ class TrainingTest(unittest.TestCase):
         metrics = detection_metrics([False, False, True], [True, True, True])
         self.assertEqual(metrics["false_positive_rate"], 1)
         self.assertEqual(metrics["false_negative_rate"], 0)
+        self.assertAlmostEqual(metrics["precision"], 1 / 3)
+        self.assertEqual(metrics["recall"], 1)
+        self.assertIsNone(detection_metrics([False], [False])["recall"])
         rows = pd.DataFrame(
             {
                 "run_id": ["a"] * 3,
@@ -92,6 +114,29 @@ class TrainingTest(unittest.TestCase):
             }
         )
         self.assertEqual(aggregate_flows(rows).predicted_connection.iloc[0], "other")
+
+    def test_absent_activity_classes_are_reported_separately(self):
+        rows = pd.DataFrame({"run_id": ["a", "a"], "flow_id": ["noise", "bitcoin"],
+                             "label_activity": ["other", "handshake"]})
+        with tempfile.TemporaryDirectory() as d:
+            report = evaluate(rows, ["other", "other"], Path(d),
+                              ["other", "handshake", "block"], {})
+        self.assertEqual(report["absent_test_classes"], ["block"])
+        self.assertAlmostEqual(report["macro_f1"], (2 / 3) / 3)
+        self.assertAlmostEqual(report["macro_f1_present_classes"], (2 / 3) / 2)
+
+    def test_full_window_detection_scores_mixed_activity_but_not_unknown_transport(self):
+        rows = pd.DataFrame({"run_id": ["a"] * 4, "flow_id": ["v2", "v2", "noise", "unknown"],
+                             "label_activity": ["inventory", "ambiguous", "other", "ambiguous"],
+                             "label_transport": ["bitcoin_v2", "bitcoin_v2", "other", "unknown"]})
+        with tempfile.TemporaryDirectory() as d:
+            report = evaluate_transport_windows(rows, ["inventory", "other", "handshake", "other"], Path(d), {})
+        self.assertEqual(report["scored_windows"], 3)
+        self.assertEqual(report["unknown_transport_windows_excluded"], 1)
+        self.assertEqual(report["ambiguous_activity_windows_included"], 1)
+        self.assertEqual(report["window_detection"]["false_negative"], 1)
+        self.assertEqual(report["window_detection"]["false_positive"], 1)
+        self.assertEqual(report["flow_detection"]["false_negative"], 0)  # tie votes v2
 
     @unittest.skipUnless(importlib.util.find_spec("torch"), "optional PyTorch missing")
     def test_cnn_roundtrip_and_train_only_normalization(self):

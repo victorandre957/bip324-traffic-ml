@@ -1,0 +1,57 @@
+{
+  "calibration_runs": [
+    "ml-v2-coverage-009",
+    "ml-mainnet-v2-008",
+    "ml-mainnet-v2-009",
+    "ml-steady-v1-006",
+    "ml-steady-v1-010",
+    "ml-steady-v1-014"
+  ],
+  "deadline_seconds": 60,
+  "decision_clock": "closed 250ms windows only; scores accumulate over all observed windows, including ambiguous activity; no future inputs",
+  "evaluation_runs": [
+    "ml-v2-coverage-010",
+    "ml-v2-coverage-013",
+    "ml-mainnet-v2-010",
+    "ml-steady-v1-007",
+    "ml-steady-v1-011",
+    "ml-steady-v1-018"
+  ],
+  "minimum_roundtrips": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "minimum_windows": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "policy": "Select on calibration runs only: FPR<=0.1%, maximize recall, then minimize median detection age. Evaluate once on other six runs.",
+  "roundtrip_definition": "two consecutive payload-direction runs, regardless of which endpoint begins; not RPC/message matching",
+  "seed": 20261125,
+  "snapshots": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+  ],
+  "target_fpr": 0.001,
+  "target_recall": 0.95,
+  "thresholds": [
+    0.5,
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    0.999
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-24",
+  "split_seed": 20261124,
+  "steady_test_runs": [
+    "ml-steady-v1-006",
+    "ml-steady-v1-007",
+    "ml-steady-v1-010",
+    "ml-steady-v1-011",
+    "ml-steady-v1-014",
+    "ml-steady-v1-018"
+  ],
+  "steady_train_runs": [
+    "ml-steady-v1-001",
+    "ml-steady-v1-002",
+    "ml-steady-v1-003",
+    "ml-steady-v1-004",
+    "ml-steady-v1-005",
+    "ml-steady-v1-008",
+    "ml-steady-v1-009",
+    "ml-steady-v1-012",
+    "ml-steady-v1-013",
+    "ml-steady-v1-015",
+    "ml-steady-v1-016",
+    "ml-steady-v1-017"
+  ],
+  "old_test_runs": [
+    "ml-v2-coverage-009",
+    "ml-v2-coverage-010",
+    "ml-v2-coverage-013",
+    "ml-mainnet-v2-008",
+    "ml-mainnet-v2-009",
+    "ml-mainnet-v2-010"
+  ],
+  "policy": "Two randomly chosen whole runs per block profile, frozen before any predictions; retain previous test runs. No test tuning.",
+  "variants": [
+    "steady_only",
+    "mixed_full",
+    "mixed_post_prefix"
+  ],
+  "all_data_policy": "Mixed variants include all 33 previous unique capture datasets plus 18 steady datasets, with complete test runs excluded from fitting. No duplicate legacy/audited versions."
+}

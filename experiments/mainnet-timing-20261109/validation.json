@@ -1,0 +1,103 @@
+{
+  "original_files_preserved": 399,
+  "changed_original_files": [],
+  "passive_feature_comparisons": [
+    {
+      "run_id": "ml-mainnet-v2-001",
+      "unchanged_passive_windows": 77583,
+      "changed_activity_labels": 4005
+    },
+    {
+      "run_id": "ml-mainnet-v2-002",
+      "unchanged_passive_windows": 78156,
+      "changed_activity_labels": 4495
+    },
+    {
+      "run_id": "ml-mainnet-v2-003",
+      "unchanged_passive_windows": 77003,
+      "changed_activity_labels": 4313
+    },
+    {
+      "run_id": "ml-mainnet-v2-004",
+      "unchanged_passive_windows": 78030,
+      "changed_activity_labels": 4621
+    },
+    {
+      "run_id": "ml-mainnet-v2-005",
+      "unchanged_passive_windows": 73150,
+      "changed_activity_labels": 4109
+    },
+    {
+      "run_id": "ml-mainnet-v2-006",
+      "unchanged_passive_windows": 71463,
+      "changed_activity_labels": 3767
+    },
+    {
+      "run_id": "ml-mainnet-v2-007",
+      "unchanged_passive_windows": 74113,
+      "changed_activity_labels": 4408
+    },
+    {
+      "run_id": "ml-mainnet-v2-008",
+      "unchanged_passive_windows": 79179,
+      "changed_activity_labels": 4194
+    },
+    {
+      "run_id": "ml-mainnet-v2-009",
+      "unchanged_passive_windows": 72223,
+      "changed_activity_labels": 4140
+    },
+    {
+      "run_id": "ml-mainnet-v2-010",
+      "unchanged_passive_windows": 74284,
+      "changed_activity_labels": 4003
+    }
+  ],
+  "historical_predictions_and_flow_votes_reproduced": [
+    "xgboost",
+    "cnn"
+  ],
+  "new_checkpoint_predictions_reproduced": [
+    "xgboost",
+    "cnn"
+  ],
+  "full_population_permutation_checks": [
+    {
+      "directory": "mainnet-update-20261109-cnn-historical-permutation-full",
+      "population_windows": 170830,
+      "baseline_f1": 0.78119423365671,
+      "expected_f1": 0.7811942336567113
+    },
+    {
+      "directory": "mainnet-update-20261109-xgboost-historical-permutation-full",
+      "population_windows": 170830,
+      "baseline_f1": 0.7316583016613608,
+      "expected_f1": 0.7316583016613609
+    },
+    {
+      "directory": "mainnet-update-20261109-cnn-mainnet-permutation-full",
+      "population_windows": 212506,
+      "baseline_f1": 0.6882202368739426,
+      "expected_f1": 0.6882202368739443
+    },
+    {
+      "directory": "mainnet-update-20261109-xgboost-mainnet-permutation-full",
+      "population_windows": 212506,
+      "baseline_f1": 0.6710512313900779,
+      "expected_f1": 0.6710512313900729
+    },
+    {
+      "directory": "mainnet-update-20261109-previous-cnn-mainnet-permutation-full",
+      "population_windows": 212506,
+      "baseline_f1": 0.6564587800656299,
+      "expected_f1": 0.6564587800656289
+    },
+    {
+      "directory": "mainnet-update-20261109-previous-xgboost-mainnet-permutation-full",
+      "population_windows": 212506,
+      "baseline_f1": 0.6160504040465183,
+      "expected_f1": 0.6160504040465125
+    }
+  ],
+  "tests_passed": 40
+}

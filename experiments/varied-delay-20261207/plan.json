@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "seed": 20261207,
+  "new_training_runs": ["ml-varied-delay-v1-001", "ml-varied-delay-v1-002", "ml-varied-delay-v1-003", "ml-varied-delay-v1-004"],
+  "new_validation_runs": ["ml-varied-delay-v1-005", "ml-varied-delay-v1-006", "ml-varied-delay-v1-007"],
+  "new_test_runs": ["ml-varied-delay-v1-008", "ml-varied-delay-v1-009", "ml-varied-delay-v1-010"],
+  "old_validation_runs": ["ml-mainnet-v2-007", "ml-steady-v1-017", "ml-v2-coverage-012", "ml-vm-v2-007"],
+  "old_split": "Original model's training runs minus four internal validation captures; unchanged original twelve test captures",
+  "policy": "Same generator for every new capture. Split frozen before new model fitting or predictions. New validation/test each contain small, medium and mainnet-like load profiles. Previously inspected 001/002 may enter fitting only.",
+  "selection": "Highest mean of old-domain and new-domain validation macro F1 over the eight classes, each domain weighted equally. No test-based selection.",
+  "inputs": "All eligible windows from fitting captures; no target downsampling. Ambiguous activity excluded as training targets, retained for transport evaluation.",
+  "representation": "Offline 34-feature XGBoost only; unchanged feature allowlist, no IP/port/labels as model inputs",
+  "candidates": {
+    "mixed-reference": {"n_estimators": 400, "max_depth": 5, "min_child_weight": 2, "reg_lambda": 1.0, "reg_alpha": 0.0, "gamma": 0.0},
+    "mixed-regularized": {"n_estimators": 150, "max_depth": 3, "min_child_weight": 10, "reg_lambda": 10.0, "reg_alpha": 0.5, "gamma": 0.2}
+  },
+  "common_configuration": {"learning_rate": 0.05, "subsample": 0.8, "colsample_bytree": 0.8, "tree_method": "hist", "n_jobs": 4, "device": "cpu"},
+  "scope": "Two settings and one training seed; no retraining of causal model or CNN. Historical tests were previously inspected, new tests are reserved for this experiment. No automatic checkpoint replacement."
+}

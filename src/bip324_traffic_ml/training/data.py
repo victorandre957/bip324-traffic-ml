@@ -51,6 +51,7 @@ def dataset_paths(inputs: list[Path]) -> list[Path]:
 
 def load_datasets(paths: list[Path]) -> pd.DataFrame:
     frames, runs_seen, sources_seen = [], set(), set()
+    evaluation_only_runs = set()
     for path in dataset_paths(paths):
         frame = pd.read_csv(path)
         required = {"run_id", "flow_id", "bucket_index", "label_activity"}
@@ -65,6 +66,9 @@ def load_datasets(paths: list[Path]) -> pd.DataFrame:
         manifest = path.parent / "preparation_summary.json"
         if manifest.is_file():
             info = json.loads(manifest.read_text())
+            if (info.get("dataset_purpose") == "validation-only"
+                or info.get("p2p_port_mode") == "randomized"):
+                evaluation_only_runs.update(runs)
             if info.get("feature_schema", FEATURE_SCHEMA) != FEATURE_SCHEMA:
                 raise ValueError(f"unsupported feature schema in {manifest}")
             if info.get("scale_seconds", 0.25) != 0.25:
@@ -90,11 +94,13 @@ def load_datasets(paths: list[Path]) -> pd.DataFrame:
         if frame.duplicated(duplicate_key).any():
             raise ValueError(f"duplicate observation rows in {path}")
         frames.append(frame)
-    return (
+    loaded = (
         pd.concat(frames, ignore_index=True, sort=False)
         .sort_values(["run_id", "flow_id", "bucket_index"], kind="stable")
         .reset_index(drop=True)
     )
+    loaded.attrs["evaluation_only_runs"] = sorted(evaluation_only_runs)
+    return loaded
 
 
 @dataclass(frozen=True)
@@ -118,6 +124,12 @@ def split_runs(frame: pd.DataFrame, test_runs: list[str], allow_incomplete: bool
     unknown = set(test_runs) - set(runs)
     if unknown:
         raise ValueError(f"unknown test runs: {sorted(unknown)}")
+    forbidden = (set(frame.attrs.get("evaluation_only_runs", [])) & set(runs)) - set(test_runs)
+    if forbidden:
+        raise ValueError(
+            "validation-only/randomized-port runs cannot enter training; "
+            f"keep them explicitly held out or use a separate evaluation dataset: {sorted(forbidden)}"
+        )
     valid = frame["label_activity"].isin(ACTIVITY_CLASSES).to_numpy()
     test_mask = frame["run_id"].astype(str).isin(test_runs).to_numpy()
     train, test = np.flatnonzero(valid & ~test_mask), np.flatnonzero(valid & test_mask)

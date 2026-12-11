@@ -1,0 +1,552 @@
+{
+  "new_activity_counts": {
+    "other": 615532,
+    "ambiguous": 38489,
+    "inventory": 29456,
+    "bitcoin_v2_other": 11252,
+    "request": 1469,
+    "compact_block": 851,
+    "block": 680,
+    "transaction": 966,
+    "handshake": 74
+  },
+  "new_late_activity_counts": {
+    "other": 392650,
+    "ambiguous": 37594,
+    "inventory": 28827,
+    "bitcoin_v2_other": 10889,
+    "request": 1435,
+    "compact_block": 851,
+    "block": 680,
+    "transaction": 898
+  },
+  "runs": {
+    "ml-steady-v1-001": {
+      "profile": "small",
+      "activity": {
+        "ambiguous": 2015,
+        "bitcoin_v2_other": 634,
+        "block": 33,
+        "compact_block": 51,
+        "handshake": 3,
+        "inventory": 1529,
+        "other": 36262,
+        "request": 84,
+        "transaction": 25
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-002": {
+      "profile": "medium",
+      "activity": {
+        "ambiguous": 2304,
+        "bitcoin_v2_other": 593,
+        "block": 39,
+        "compact_block": 50,
+        "handshake": 6,
+        "inventory": 1869,
+        "other": 34876,
+        "request": 106,
+        "transaction": 37
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-003": {
+      "profile": "mainnet-like",
+      "activity": {
+        "ambiguous": 2240,
+        "bitcoin_v2_other": 705,
+        "block": 43,
+        "compact_block": 49,
+        "handshake": 4,
+        "inventory": 1558,
+        "other": 35720,
+        "request": 80,
+        "transaction": 92
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-004": {
+      "profile": "small",
+      "activity": {
+        "ambiguous": 2168,
+        "bitcoin_v2_other": 600,
+        "block": 32,
+        "compact_block": 38,
+        "handshake": 3,
+        "inventory": 1617,
+        "other": 32452,
+        "request": 106,
+        "transaction": 38
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-005": {
+      "profile": "medium",
+      "activity": {
+        "ambiguous": 2422,
+        "bitcoin_v2_other": 643,
+        "block": 36,
+        "compact_block": 46,
+        "handshake": 5,
+        "inventory": 2199,
+        "other": 33677,
+        "request": 102,
+        "transaction": 51
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-006": {
+      "profile": "mainnet-like",
+      "activity": {
+        "ambiguous": 2045,
+        "bitcoin_v2_other": 537,
+        "block": 44,
+        "compact_block": 53,
+        "handshake": 3,
+        "inventory": 1437,
+        "other": 34245,
+        "request": 76,
+        "transaction": 101
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-007": {
+      "profile": "small",
+      "activity": {
+        "ambiguous": 2280,
+        "bitcoin_v2_other": 689,
+        "block": 31,
+        "compact_block": 46,
+        "handshake": 4,
+        "inventory": 1970,
+        "other": 32817,
+        "request": 84,
+        "transaction": 36
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-008": {
+      "profile": "medium",
+      "activity": {
+        "ambiguous": 2178,
+        "bitcoin_v2_other": 723,
+        "block": 38,
+        "compact_block": 42,
+        "handshake": 3,
+        "inventory": 1899,
+        "other": 33426,
+        "request": 81,
+        "transaction": 37
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-009": {
+      "profile": "mainnet-like",
+      "activity": {
+        "ambiguous": 1915,
+        "bitcoin_v2_other": 535,
+        "block": 42,
+        "compact_block": 46,
+        "handshake": 4,
+        "inventory": 1183,
+        "other": 33206,
+        "request": 83,
+        "transaction": 85
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-010": {
+      "profile": "small",
+      "activity": {
+        "ambiguous": 2181,
+        "bitcoin_v2_other": 629,
+        "block": 32,
+        "compact_block": 56,
+        "handshake": 4,
+        "inventory": 1734,
+        "other": 33706,
+        "request": 71,
+        "transaction": 37
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-011": {
+      "profile": "medium",
+      "activity": {
+        "ambiguous": 2181,
+        "bitcoin_v2_other": 682,
+        "block": 41,
+        "compact_block": 42,
+        "handshake": 5,
+        "inventory": 1741,
+        "other": 35935,
+        "request": 83,
+        "transaction": 41
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-012": {
+      "profile": "mainnet-like",
+      "activity": {
+        "ambiguous": 2360,
+        "bitcoin_v2_other": 613,
+        "block": 43,
+        "compact_block": 56,
+        "handshake": 4,
+        "inventory": 1958,
+        "other": 36110,
+        "request": 88,
+        "transaction": 98
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-013": {
+      "profile": "small",
+      "activity": {
+        "ambiguous": 2003,
+        "bitcoin_v2_other": 564,
+        "block": 30,
+        "compact_block": 51,
+        "handshake": 3,
+        "inventory": 1587,
+        "other": 33720,
+        "request": 64,
+        "transaction": 25
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-014": {
+      "profile": "medium",
+      "activity": {
+        "ambiguous": 2360,
+        "bitcoin_v2_other": 753,
+        "block": 41,
+        "compact_block": 49,
+        "handshake": 4,
+        "inventory": 2060,
+        "other": 32171,
+        "request": 75,
+        "transaction": 33
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-015": {
+      "profile": "mainnet-like",
+      "activity": {
+        "ambiguous": 1970,
+        "bitcoin_v2_other": 656,
+        "block": 44,
+        "compact_block": 43,
+        "handshake": 4,
+        "inventory": 1273,
+        "other": 31832,
+        "request": 61,
+        "transaction": 84
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-016": {
+      "profile": "small",
+      "activity": {
+        "ambiguous": 1887,
+        "bitcoin_v2_other": 553,
+        "block": 31,
+        "compact_block": 49,
+        "handshake": 4,
+        "inventory": 1207,
+        "other": 36054,
+        "request": 77,
+        "transaction": 32
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-017": {
+      "profile": "medium",
+      "activity": {
+        "ambiguous": 1990,
+        "bitcoin_v2_other": 597,
+        "block": 40,
+        "compact_block": 44,
+        "handshake": 6,
+        "inventory": 1283,
+        "other": 34999,
+        "request": 72,
+        "transaction": 27
+      },
+      "late_handshake_flags": 0
+    },
+    "ml-steady-v1-018": {
+      "profile": "mainnet-like",
+      "activity": {
+        "ambiguous": 1990,
+        "bitcoin_v2_other": 546,
+        "block": 40,
+        "compact_block": 40,
+        "handshake": 5,
+        "inventory": 1352,
+        "other": 34324,
+        "request": 76,
+        "transaction": 87
+      },
+      "late_handshake_flags": 0
+    }
+  },
+  "dataset_sources": [
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-001/event_samples.csv",
+      "bytes": 27491104,
+      "mtime_ns": 1790976598566679575
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-002/event_samples.csv",
+      "bytes": 26972685,
+      "mtime_ns": 1790976632452996161
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-002-run-20261006131440-9e5a9c20/event_samples.csv",
+      "bytes": 29941311,
+      "mtime_ns": 1791905197189665289
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-003/event_samples.csv",
+      "bytes": 27441331,
+      "mtime_ns": 1790976666144869157
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-003-run-20261006141812-84089693/event_samples.csv",
+      "bytes": 29971954,
+      "mtime_ns": 1791905872892431602
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-004/event_samples.csv",
+      "bytes": 27490233,
+      "mtime_ns": 1790976704714106825
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-004-run-20261006152155-14bd5c3d/event_samples.csv",
+      "bytes": 30473164,
+      "mtime_ns": 1791906552848869576
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-005/event_samples.csv",
+      "bytes": 25083177,
+      "mtime_ns": 1791908224327801666
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-006/event_samples.csv",
+      "bytes": 27096104,
+      "mtime_ns": 1791908920515800460
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-007/event_samples.csv",
+      "bytes": 27470787,
+      "mtime_ns": 1791909737857131885
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-008/event_samples.csv",
+      "bytes": 19358344,
+      "mtime_ns": 1791910137166811729
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-009/event_samples.csv",
+      "bytes": 10611422,
+      "mtime_ns": 1791910277430896386
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-010/event_samples.csv",
+      "bytes": 25103589,
+      "mtime_ns": 1791910970638022348
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-011/event_samples.csv",
+      "bytes": 26929578,
+      "mtime_ns": 1793142652310465500
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-012/event_samples.csv",
+      "bytes": 27955770,
+      "mtime_ns": 1793142704400662699
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-v2-coverage-013/event_samples.csv",
+      "bytes": 26526983,
+      "mtime_ns": 1793142758486867920
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-001/event_samples.csv",
+      "bytes": 26349295,
+      "mtime_ns": 1790889252533601209
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-002/event_samples.csv",
+      "bytes": 25366715,
+      "mtime_ns": 1790890036649952532
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-003/event_samples.csv",
+      "bytes": 29283329,
+      "mtime_ns": 1790890898251989908
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-004/event_samples.csv",
+      "bytes": 25817350,
+      "mtime_ns": 1790891796561340681
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-005/event_samples.csv",
+      "bytes": 28279320,
+      "mtime_ns": 1790892564698537400
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-006/event_samples.csv",
+      "bytes": 26759256,
+      "mtime_ns": 1790893217338549583
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-vm-v2-007/event_samples.csv",
+      "bytes": 27039687,
+      "mtime_ns": 1790894277774060888
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-001/event_samples.csv",
+      "bytes": 25849152,
+      "mtime_ns": 1794253993949503383
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-002/event_samples.csv",
+      "bytes": 26011303,
+      "mtime_ns": 1794254028024627070
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-003/event_samples.csv",
+      "bytes": 25525887,
+      "mtime_ns": 1794254061844750542
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-004/event_samples.csv",
+      "bytes": 25934219,
+      "mtime_ns": 1794254097507881457
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-005/event_samples.csv",
+      "bytes": 24256715,
+      "mtime_ns": 1794254128718996594
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-006/event_samples.csv",
+      "bytes": 23719711,
+      "mtime_ns": 1794254157907104716
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-007/event_samples.csv",
+      "bytes": 24576435,
+      "mtime_ns": 1794254192745234301
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-008/event_samples.csv",
+      "bytes": 26445168,
+      "mtime_ns": 1794254225975358410
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-009/event_samples.csv",
+      "bytes": 23931488,
+      "mtime_ns": 1794254260049486153
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data-mainnet-audited-20261109/ml-mainnet-v2-010/event_samples.csv",
+      "bytes": 24371775,
+      "mtime_ns": 1794254296128621909
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-001/event_samples.csv",
+      "bytes": 13512460,
+      "mtime_ns": 1795471579614946632
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-002/event_samples.csv",
+      "bytes": 13203466,
+      "mtime_ns": 1795471614975261205
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-003/event_samples.csv",
+      "bytes": 13462661,
+      "mtime_ns": 1795471650880568053
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-004/event_samples.csv",
+      "bytes": 12226820,
+      "mtime_ns": 1795471685223850488
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-005/event_samples.csv",
+      "bytes": 12930452,
+      "mtime_ns": 1795471722561146102
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-006/event_samples.csv",
+      "bytes": 12798592,
+      "mtime_ns": 1795471757910415730
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-007/event_samples.csv",
+      "bytes": 12510645,
+      "mtime_ns": 1795471791657664462
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-008/event_samples.csv",
+      "bytes": 12664442,
+      "mtime_ns": 1795471825828432567
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-009/event_samples.csv",
+      "bytes": 12300420,
+      "mtime_ns": 1795471858633135124
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-010/event_samples.csv",
+      "bytes": 12727129,
+      "mtime_ns": 1795471894371374830
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-011/event_samples.csv",
+      "bytes": 13422659,
+      "mtime_ns": 1795471930042606836
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-012/event_samples.csv",
+      "bytes": 13749625,
+      "mtime_ns": 1795471965007827690
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-013/event_samples.csv",
+      "bytes": 12589585,
+      "mtime_ns": 1795471999166037590
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-014/event_samples.csv",
+      "bytes": 12381187,
+      "mtime_ns": 1795472034431248619
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-015/event_samples.csv",
+      "bytes": 11798258,
+      "mtime_ns": 1795472066000432954
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-016/event_samples.csv",
+      "bytes": 13307631,
+      "mtime_ns": 1795472100529629936
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-017/event_samples.csv",
+      "bytes": 12993301,
+      "mtime_ns": 1795472134840821182
+    },
+    {
+      "path": "/home/victor-moraes/Documentos/Repositorios_BDL/fellowship/bip324-traffic-ml/data/ml-steady-v1-018/event_samples.csv",
+      "bytes": 12775235,
+      "mtime_ns": 1795472169590010601
+    }
+  ]
+}

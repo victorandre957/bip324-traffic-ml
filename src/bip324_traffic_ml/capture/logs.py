@@ -14,7 +14,7 @@ class BitcoinCoreLogReader:
     PEER_DISCOVERY_MESSAGES = frozenset({"getaddr", "addr", "addrv2"})
     HANDSHAKE_NEGOTIATION_MESSAGES = frozenset({"version", "verack", "sendaddrv2", "sendcmpct"})
     TIMESTAMP_RE = re.compile(
-        r"^(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)\s+(?P<body>.*)$"
+        r"^(?:\[\*\]\s+)?(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)\s+(?P<body>.*)$"
     )
     SENDING_RE = re.compile(
         r"\[net\]\s+sending\s+(?P<msg>[a-z0-9_]+)\s+\((?P<size>\d+)\s+bytes\)\s+peer=(?P<peer>\d+)"
@@ -24,7 +24,8 @@ class BitcoinCoreLogReader:
     )
     HANDSHAKE_RE = re.compile(r"\[net\]\s+start sending v2 handshake to peer=(?P<peer>\d+)")
     V2_CONNECTED_RE = re.compile(
-        r"New .* v2 peer connected: .*peer=(?P<peer>\d+)(?:, peeraddr=(?P<addr>\S+))?"
+        r"New .*?(?: v2 peer connected:| peer connected: transport: v2,).*?"
+        r"peer=(?P<peer>\d+)(?:, peeraddr=(?P<addr>\S+))?"
     )
     ADDED_CONNECTION_RE = re.compile(
         r"\[net\]\s+Added connection(?: to (?P<addr>\S+))? peer=(?P<peer>\d+)"

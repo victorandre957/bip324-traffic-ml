@@ -63,6 +63,15 @@ then uses the center window and up to four adjacent buckets per side. Context
 never crosses captures, flows or missing buckets. Ambiguous windows can supply
 passive context but never supervised targets.
 
+Both architectures receive opening-exchange features repeated in **every** window
+of the flow, including later activity. Neither receives a previous handshake
+prediction or requires a handshake detector to accept the flow. The CNN has no
+persistent state across predictions; it uses its explicit input context. Removing
+only handshake-labelled targets does not remove opening evidence from the inputs.
+The [opening-dependence diagnostic](../experiments/handshake-dependence-20261121/README.md)
+separates dropping five opening features from a stricter prefix-free representation
+with rebuilt context and no original-flow summaries.
+
 ## Ground truth
 
 Core logs and connection records label observations only after extraction.
@@ -75,9 +84,19 @@ packet-level decrypted truth; block transfers can span more than one window.
 New preparation requires observed connection transport or matched v2-handshake
 log evidence to positively label a TCP connection between Bitcoin nodes. Node
 IP ownership alone is insufficient; unverified node connections are ambiguous.
+Preparation version 4 also accepts explicit Core `transport: v2` connection
+records before the PCAP starts, when the same node/peer ID has later messages
+inside a unique TCP flow with the exact remote IP and port. Such records verify
+transport without labeling a handshake that was never captured. Core's `[*]`
+log-suppression prefix is parsed without changing its original timestamp.
 Outside those node connections, the controlled lab topology supplies background
 labels. This assumption is specific to lab labeling and is never used for
 inference on an arbitrary PCAP.
+
+The age/opening inputs still describe the start of the **observed** flow. For a
+connection already open before capture, these are not its true lifetime or
+cryptographic handshake. Explicit session logs identify this case for evaluation
+only; neither its identity nor negotiated transport enters model features.
 
 The eight classes are `other`, `bitcoin_v2_other`, `handshake`, `block`,
 `compact_block`, `inventory`, `request`, and `transaction`. V1 windows map to
@@ -99,6 +118,10 @@ Both models report the same multiclass metrics, Bitcoin detection errors and
 confusion by background family. A classifier that predicts Bitcoin everywhere
 will have a noise false-positive rate of 100%; accuracy alone is insufficient.
 Undefined rates (no positive or negative examples) are `null`, not misleading zeros.
+`macro_f1` retains all trained/observed classes for compatibility;
+`macro_f1_present_classes` averages only classes actually present in that test
+cohort. Missing classes and supports are always reported, since a one-hour
+mainnet-timing capture need not contain full-block transfers or many handshakes.
 
 Connection detection takes a majority vote after mapping all activity predictions
 except `other` to Bitcoin v2. A tie votes v2, preserving the original rule. Scored
@@ -109,6 +132,13 @@ have different denominators and interpretations.
 The test set does not select epochs, thresholds or hyperparameters. Use a separate
 validation cohort for tuning and a fresh untouched test cohort for final claims.
 The historical holdout has already influenced comparisons and remains exploratory.
+
+New preparation summaries preserve the source seed, dataset purpose and P2P port
+mode as provenance, outside model inputs. A `validation-only` or randomized-port
+dataset is permitted for evaluation, but the training split rejects it unless
+that entire run is explicitly held out. Legacy manifests without those fields
+remain readable. Paired fixed/randomized-port captures must not be used to tune
+or retrain the frozen models being tested.
 
 ## Limits
 

@@ -159,6 +159,21 @@ class ExplanationTest(unittest.TestCase):
             self.assertEqual(result["runs"], ["run-2"])
             self.assertEqual(result["sample_windows"], 16)
             self.assertEqual(len(result["importance"]), 7)
+            class_importance = pd.read_csv(root / "importance/permutation_by_class.csv")
+            self.assertEqual(len(class_importance), 7 * len(result["sample_baseline"]["per_class_f1"]))
+            self.assertTrue(class_importance.f1_drop_mean.notna().all())
+            global_importance = pd.read_csv(root / "importance/permutation_importance.csv").set_index("group")
+            pd.testing.assert_series_equal(
+                class_importance.groupby("group").f1_drop_mean.mean().sort_index(),
+                global_importance.macro_f1_drop_mean.sort_index(), check_names=False,
+                rtol=1e-12, atol=1e-12,
+            )
             rows = pd.read_csv(root / "importance/sample.csv")
             self.assertEqual(set(rows.run_id), {"run-2"})
             self.assertEqual((saved / "model.json").read_bytes(), original)
+            census = explain_permutation(
+                paths, saved, root / "census",
+                config=PermutationConfig(max_samples=0, repeats=1, plots=False, threads=1),
+            )
+            self.assertEqual(census["sample_windows"], census["population_windows"])
+            self.assertIn("no class sampling", census["weighting"])

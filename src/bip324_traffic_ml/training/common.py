@@ -15,6 +15,7 @@ def training_context(frame, split, model, config):
         "model": model,
         "training_runs": split.training_runs,
         "test_runs": split.test_runs,
+        "evaluation_only_runs": frame.attrs.get("evaluation_only_runs", []),
         "training_samples": len(train),
         "training_flows": len(train[["run_id", "flow_id"]].drop_duplicates()),
         "training_class_counts": train["label_activity"].value_counts().to_dict(),

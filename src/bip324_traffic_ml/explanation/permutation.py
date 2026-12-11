@@ -33,8 +33,8 @@ class PermutationConfig:
     plots: bool = True
 
     def __post_init__(self):
-        if min(self.max_samples, self.repeats, self.batch_size, self.threads) < 1:
-            raise ValueError("sample size, repeats, batch size and threads must be positive")
+        if self.max_samples < 0 or min(self.repeats, self.batch_size, self.threads) < 1:
+            raise ValueError("sample size must be nonnegative (0=full population); other sizes positive")
 
 
 def _model_inputs(model_dir, frame, rows, config):
@@ -124,7 +124,11 @@ def explain_permutation(
         if population.empty:
             raise ValueError("no unambiguous held-out windows")
         groups = pd.Series("correct", index=population.index)
-        selection = select_samples(population, groups, config.max_samples, 0, config.seed)
+        if config.max_samples == 0:
+            selection = pd.DataFrame({"population_index": np.arange(len(population)),
+                                      "population_weight": np.full(len(population), 1 / len(population))})
+        else:
+            selection = select_samples(population, groups, config.max_samples, 0, config.seed)
         sample = population.iloc[selection.population_index].reset_index(drop=True)
         weights = selection.population_weight.to_numpy()
         contexts, predict, architecture, device = _model_inputs(
@@ -137,6 +141,8 @@ def explain_permutation(
         truth = sample.label_activity.to_numpy()
 
         def score(predicted):
+            per_class = f1_score(truth, predicted, labels=classes, average=None,
+                                 sample_weight=weights, zero_division=0)
             return {
                 "macro_f1": float(
                     f1_score(
@@ -149,6 +155,7 @@ def explain_permutation(
                     )
                 ),
                 "accuracy": float(accuracy_score(truth, predicted, sample_weight=weights)),
+                "per_class_f1": dict(zip(classes, map(float, per_class))),
             }
 
         base = score(predict(contexts))
@@ -157,6 +164,7 @@ def explain_permutation(
             for i in range(config.repeats)
         ]
         results = []
+        class_results = []
         for name, members in FEATURE_GROUPS.items():
             columns = [FEATURE_COLUMNS.index(column) for column in members]
             for repeat, permutation in enumerate(permutations):
@@ -172,6 +180,13 @@ def explain_permutation(
                         "accuracy_drop": base["accuracy"] - measured["accuracy"],
                     }
                 )
+                class_results.extend({
+                    "group": name, "class": label, "repeat": repeat + 1,
+                    "population_support": int(population.label_activity.eq(label).sum()),
+                    "sample_support": int(sample.label_activity.eq(label).sum()),
+                    "baseline_f1": base["per_class_f1"][label],
+                    "f1_drop": base["per_class_f1"][label] - measured["per_class_f1"][label],
+                } for label in classes)
             print(f"[permutation] {architecture}: {name} done", flush=True)
         repeats = pd.DataFrame(results)
         importance = (
@@ -189,6 +204,14 @@ def explain_permutation(
         )
         repeats.to_csv(target / "permutation_repeats.csv", index=False)
         importance.to_csv(target / "permutation_importance.csv", index=False)
+        class_importance = (pd.DataFrame(class_results).groupby(["class", "group"])
+                            .agg(population_support=("population_support", "first"),
+                                 sample_support=("sample_support", "first"),
+                                 baseline_f1=("baseline_f1", "first"),
+                                 f1_drop_mean=("f1_drop", "mean"),
+                                 f1_drop_std=("f1_drop", "std"))
+                            .fillna(0).reset_index())
+        class_importance.to_csv(target / "permutation_by_class.csv", index=False)
         sample[["run_id", "flow_id", "bucket_index", "label_activity"]].assign(
             population_weight=weights
         ).to_csv(target / "sample.csv", index=False)
@@ -201,10 +224,13 @@ def explain_permutation(
             "sample_windows": len(sample),
             "sample_baseline": base,
             "configuration": asdict(config),
-            "weighting": "true-class prevalence correction for class-balanced sampling",
+            "weighting": ("complete held-out population, uniform weights; no class sampling"
+                          if config.max_samples == 0 else
+                          "true-class prevalence correction for class-balanced sampling"),
             "context_policy": "each feature group is permuted across samples jointly at every context offset",
             "interpretation": "sampled score drops under perturbation, not causal effects or SHAP values; correlated unpermuted inputs may substitute",
             "importance": importance.to_dict(orient="records"),
+            "importance_by_class": class_importance.to_dict(orient="records"),
             "environment": environment(),
             "model_source": model_identity,
             "dataset_sources": identities,
@@ -221,8 +247,8 @@ def explain_permutation(
 
             rows = importance.iloc[::-1]
             fig, ax = plt.subplots(figsize=(9, 5))
-            ax.barh(rows.group, rows.macro_f1_drop_mean * 100, xerr=rows.macro_f1_drop_std * 100)
-            ax.set_xlabel("Macro F1 drop (percentage points; mean ± SD across permutations)")
+            ax.barh(rows.group, rows.macro_f1_drop_mean, xerr=rows.macro_f1_drop_std)
+            ax.set_xlabel("Absolute macro F1 decrease (mean ± SD across permutations)")
             ax.set_title(
                 f"{architecture}: grouped input permutation ({len(sample):,} sampled windows)"
             )

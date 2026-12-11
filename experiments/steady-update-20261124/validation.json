@@ -1,0 +1,14 @@
+{
+  "changed": [],
+  "original_files_checked": 508,
+  "reloaded_prediction_rows": {
+    "steady_only/xgboost": 218668,
+    "mixed_full/xgboost": 602004,
+    "steady_only/cnn": 218668,
+    "mixed_full/cnn": 602004
+  },
+  "prediction_mismatches": 0,
+  "paired_late_populations_identical": true,
+  "permutation_baselines_match": true,
+  "unit_tests_passed": 48
+}

@@ -140,6 +140,19 @@ deviation describes permutation variability, not a confidence interval over
 independent captures. New version-2 CNN checkpoints are supported; earlier weights
 remain available in their original directories.
 
+`permutation_by_class.csv` reports the F1 decrease separately for each output
+class, with population/sample supports. Averaging those class decreases recovers
+the overall macro decrease. Zero-support classes are not evidence about that
+activity. All score changes are absolute 0.x units in the CSVs and plots.
+
+For rare activities, the class-balanced sample can have unstable precision:
+one sampled background error may receive a large prevalence weight. Use
+`--method permutation --max-samples 0` to evaluate the entire held-out population
+with uniform weights. This is the preferred mode for the November mainnet-timing
+results. It removes sampling uncertainty; shuffle variability, correlated inputs
+and out-of-distribution combinations remain. The full-population reference score
+must reproduce the model's recorded score on the same cohort.
+
 References: [SHAP tabular examples](https://shap.readthedocs.io/en/latest/tabular_examples.html),
 [TreeExplainer semantics](https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html),
 [XGBoost contribution API](https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.predict).

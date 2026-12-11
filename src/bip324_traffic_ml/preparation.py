@@ -18,7 +18,7 @@ from .artifacts import file_identity, new_directory, write_json
 from .capture.extract import extract_pcap
 from .capture.logs import BitcoinCoreLogReader
 from .features import FEATURE_SCHEMA, build_windows, feature_frame
-from .labeling import (
+from .ground_truth import (
     EVENT_LABEL_COLUMNS,
     PREPARATION_VERSION,
     _single_analysis_scope,
@@ -28,6 +28,7 @@ from .labeling import (
     load_node_ips,
     load_noise_ip_families,
     pair_connection_sessions,
+    pair_logged_v2_sessions,
     pair_log_events,
 )
 
@@ -102,7 +103,7 @@ def prepare_from_features(
     if cached is not None:
         print(f"[prepare] keeping completed dataset {run_id}", flush=True)
         return cached
-    accepted_lab_run(lab_dir)
+    lab_metadata = accepted_lab_run(lab_dir)
     extraction_manifest = features_dir / "extraction_summary.json"
     if extraction_manifest.is_file():
         extracted = json.loads(extraction_manifest.read_text())
@@ -145,6 +146,17 @@ def prepare_from_features(
             raise ValueError(
                 "no Core log events parsed; refusing to label every window as background"
             )
+        logged_sessions = pair_logged_v2_sessions(logs, flows, node_ips)
+        sessions["pairing_source"] = "lab_connection_events"
+        if not logged_sessions.empty:
+            sessions = pd.concat([sessions, logged_sessions], ignore_index=True)
+            matched_sessions = sessions[sessions["pairing_status"].eq("matched")]
+            conflicts = matched_sessions.groupby(["node", "peer_id", "flow_id"])["transport_protocol"].nunique()
+            if conflicts.gt(1).any():
+                raise ValueError("conflicting observed transports for the same node/peer/flow")
+            # Prefer exact four-tuple lifecycle evidence when both sources
+            # describe the same node/peer/flow; duplicate matches are ambiguous.
+            sessions = sessions.drop_duplicates(["node", "peer_id", "flow_id"], keep="first")
         paired = pair_log_events(logs, flows, node_ips, tolerance, sessions)
         flow_samples = build_flow_samples(
             run_id, flows, node_ips, sessions, load_noise_ip_families(lab_dir)
@@ -183,6 +195,9 @@ def prepare_from_features(
             "preparation_version": PREPARATION_VERSION,
             "feature_schema": FEATURE_SCHEMA,
             "run_id": run_id,
+            "source_seed": lab_metadata.get("seed"),
+            "dataset_purpose": lab_metadata.get("dataset_purpose", "unspecified"),
+            "p2p_port_mode": lab_metadata.get("p2p_port_mode", "unspecified"),
             "analysis_dir": str(features_dir.resolve()),
             "lab_dir": str(lab_dir.resolve()),
             "scale_seconds": scale,
@@ -192,6 +207,8 @@ def prepare_from_features(
             "unverified_node_flows": int(uncertain.sum()),
             "pairing_counts": paired["pairing_status"].value_counts().to_dict(),
             "connection_pairing_counts": sessions["pairing_status"].value_counts().to_dict(),
+            "parsed_log_events": len(logs),
+            "logged_transport_pairing_counts": logged_sessions["pairing_status"].value_counts().to_dict(),
             "activity_classes": samples["label_activity"].value_counts().to_dict(),
             "labels": {label: int(samples[label].sum()) for label in EVENT_LABEL_COLUMNS},
             "ground_truth_policy": "Core logs and lab metadata label only; unknown node connections are ambiguous.",

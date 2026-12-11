@@ -1,0 +1,118 @@
+[
+  {
+    "path": "src/bip324_traffic_ml/__init__.py",
+    "sha256": "55177fbd6ca7e03abf98619e3b3b6bae105121027ba68d251cb1392c9b46f9c6"
+  },
+  {
+    "path": "src/bip324_traffic_ml/__main__.py",
+    "sha256": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a"
+  },
+  {
+    "path": "src/bip324_traffic_ml/artifacts.py",
+    "sha256": "fce076b78f94869664c327fcd972e40f1ee883fb1a8f32af423211ec86d018ca"
+  },
+  {
+    "path": "src/bip324_traffic_ml/capture/__init__.py",
+    "sha256": "948297c8c26084c767efbb82190895904c564c2ecc353b8436ba4a054312c10e"
+  },
+  {
+    "path": "src/bip324_traffic_ml/capture/extract.py",
+    "sha256": "124f527d0d3ec304e1cb7822d0f07ab6a763a4bb4029d7c3827be20ec76d2979"
+  },
+  {
+    "path": "src/bip324_traffic_ml/capture/logs.py",
+    "sha256": "fe7b7034008b1870328119f3b0a44c2db4f6ba742ad8de4cd53f0045e5b2fa47"
+  },
+  {
+    "path": "src/bip324_traffic_ml/capture/pcap.py",
+    "sha256": "70db3331ab5e3a2bcd7541ec0835657d9e1112c997badd0a953a8390d056fc61"
+  },
+  {
+    "path": "src/bip324_traffic_ml/capture/records.py",
+    "sha256": "89747f090691a867286322e000332ca6f578c9e5387e775a0d1c74ad7d28fb56"
+  },
+  {
+    "path": "src/bip324_traffic_ml/cli.py",
+    "sha256": "a871de193b902cb9ec29430eb11e67c093a582b4227a207b8906271988068ee9"
+  },
+  {
+    "path": "src/bip324_traffic_ml/consolidate.py",
+    "sha256": "44677920c21d1b711d37ddbc96510ea52b58544e00a5915901efb19e6c6a2c2d"
+  },
+  {
+    "path": "src/bip324_traffic_ml/evaluation.py",
+    "sha256": "08178e62c4120b7437b829c9dd085dd62c32aaadafdfcb075cd9459a3f251c84"
+  },
+  {
+    "path": "src/bip324_traffic_ml/explanation/__init__.py",
+    "sha256": "a946fb86cfa694a80dc5a3d107fda0955e2fb3769ad30e2cbec92d6533e03334"
+  },
+  {
+    "path": "src/bip324_traffic_ml/explanation/permutation.py",
+    "sha256": "ca557e59222f17c6acd667f824eca690814c28f84754b074939f6c588744a6f7"
+  },
+  {
+    "path": "src/bip324_traffic_ml/explanation/plots.py",
+    "sha256": "c011321aedd9e176b87131a11690b9968e8dd33797717ae63c01267927162616"
+  },
+  {
+    "path": "src/bip324_traffic_ml/explanation/sampling.py",
+    "sha256": "cef4b96d0df991a1f6c82b2d1ea19dfbd4379893de09b3c565862f8b500ba806"
+  },
+  {
+    "path": "src/bip324_traffic_ml/explanation/xgboost.py",
+    "sha256": "39c7898205172de1a705366b398f50ce55e8ca6605e3ebc3a979fd2a6ef7b247"
+  },
+  {
+    "path": "src/bip324_traffic_ml/features.py",
+    "sha256": "5cb37d41495c5646c8d818d2491810240fb2828731b2033c211c7bb52d63cc84"
+  },
+  {
+    "path": "src/bip324_traffic_ml/inference.py",
+    "sha256": "eac97b14602431f1036ba2a81c12be8787369fc39cc66afe97e2394750c30dd5"
+  },
+  {
+    "path": "src/bip324_traffic_ml/labeling.py",
+    "sha256": "c2d207c22e4edaf4101a0c0c1aa4b7ee7ff7e2e91b80618ae0a47a920b54329e"
+  },
+  {
+    "path": "src/bip324_traffic_ml/preparation.py",
+    "sha256": "451360bc464c42c8a9ffed6c8680e963eab66f8bec785021cd5efa6138e45c87"
+  },
+  {
+    "path": "src/bip324_traffic_ml/train.py",
+    "sha256": "1dc7a1a11beac711a328fb589d55116da32b4e8a53558ebaeba3ec44456035aa"
+  },
+  {
+    "path": "src/bip324_traffic_ml/training/__init__.py",
+    "sha256": "143d853d8ff6945a1287c54393f767b3f1db1138cb9b29b5a3ef85d8d038faec"
+  },
+  {
+    "path": "src/bip324_traffic_ml/training/common.py",
+    "sha256": "b8c55c200f988e82b54fa4e8f21e5c11bd816485286834a08a0e4e28772d539f"
+  },
+  {
+    "path": "src/bip324_traffic_ml/training/data.py",
+    "sha256": "43460b837c80257abb05134da046a90dcc49a17c30351ec79579ab03645a877e"
+  },
+  {
+    "path": "src/bip324_traffic_ml/training/temporal.py",
+    "sha256": "24baa9f32fa9b946fdcb0d0a760b3fb6ae6a9e943e3d65f5683277cfe56bef3d"
+  },
+  {
+    "path": "src/bip324_traffic_ml/training/xgboost.py",
+    "sha256": "aa379953958382b22c62463730f3252b83d74cac04a1f4f7eaf15a812d3a7df2"
+  },
+  {
+    "path": "experiments/mainnet-timing-20261109/run.py",
+    "sha256": "47a507e84539b7a8ace3fc1dbcd6930b708514dd9809cb0e44240128b3ffd13a"
+  },
+  {
+    "path": "experiments/mainnet-timing-20261109/report.py",
+    "sha256": "ae0b5debf4df9fb1f1078705a23230516863ffb129a9954b11ddfe45df8d9ef2"
+  },
+  {
+    "path": "experiments/mainnet-timing-20261109/plan.json",
+    "sha256": "42676a324726898b7fb1820ed80e68532f6b5bf7e34f90e9612941eababf63b9"
+  }
+]

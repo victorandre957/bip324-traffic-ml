@@ -96,7 +96,8 @@ def build_parser():
     explain.add_argument(
         "--runs", help="Comma-separated held-out run IDs; defaults to the model's test runs."
     )
-    explain.add_argument("--max-samples", type=int, default=1024)
+    explain.add_argument("--max-samples", type=int, default=1024,
+                         help="Population sample cap; 0 evaluates all held-out windows for permutation only.")
     explain.add_argument(
         "--error-samples",
         type=int,

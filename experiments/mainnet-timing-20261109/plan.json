@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-09",
+  "seed": 42,
+  "historical_test_runs": [
+    "ml-v2-coverage-009",
+    "ml-v2-coverage-010",
+    "ml-v2-coverage-013"
+  ],
+  "mainnet_test_runs": [
+    "ml-mainnet-v2-008",
+    "ml-mainnet-v2-009",
+    "ml-mainnet-v2-010"
+  ],
+  "split_policy": "Chronological last three mainnet runs chosen before prediction or fitting; fixed historical holdout retained. No tuning on tests.",
+  "label_audit": "New version-4 labels for mainnet only, from existing features; preserve all prior artifacts. Mixed legacy label versions must be disclosed.",
+  "training": "All legacy datasets except historical holdout; mainnet 001-007 only. XGBoost 400 trees depth5 lr0.05; CNN32 epochs batch1024 radius4 channels96 lr0.001.",
+  "comparisons": "Frozen old and newly fitted models on identical heldout cohorts. Mainnet captures not in old training.",
+  "limitations": "Attribution and feature-removal tests do not constitute wire-level padding/shaping protection tests."
+}
